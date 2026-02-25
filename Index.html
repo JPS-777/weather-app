@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atmosphère — City Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+
+    <main>
+      <header>
+        <p class="eyebrow">Real-time conditions</p>
+        <h1>Atmosphère</h1>
+        <p class="tagline">Select a city to read the sky</p>
+      </header>
+
+      <div class="controls">
+        <div class="select-wrapper">
+          <select id="city-select" aria-label="Select a city">
+            <option value="">— Choose a city —</option>
+            <option value="new york">New York</option>
+            <option value="los angeles">Los Angeles</option>
+            <option value="chicago">Chicago</option>
+            <option value="paris">Paris</option>
+            <option value="tokyo">Tokyo</option>
+            <option value="london">London</option>
+          </select>
+          <span class="select-arrow">↓</span>
+        </div>
+        <button id="get-weather-btn" aria-label="Get weather">
+          <span class="btn-text">Read Weather</span>
+          <span class="btn-loader" hidden>
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+      </div>
+
+      <section id="weather-display" class="weather-card" aria-live="polite" hidden>
+        <div class="card-header">
+          <div class="city-info">
+            <h2 id="location"></h2>
+            <p id="weather-main"></p>
+          </div>
+          <div class="icon-wrap">
+            <img id="weather-icon" src="" alt="Weather condition icon" />
+          </div>
+        </div>
+
+        <div class="temp-hero">
+          <span id="main-temperature"></span>
+          <span class="unit">°C</span>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Feels like</span>
+            <span class="meta-value" id="feels-like"></span>
+            <span class="meta-unit">°C</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Humidity</span>
+            <span class="meta-value" id="humidity"></span>
+            <span class="meta-unit">%</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Wind</span>
+            <span class="meta-value" id="wind"></span>
+            <span class="meta-unit">m/s</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Gust</span>
+            <span class="meta-value" id="wind-gust"></span>
+            <span class="meta-unit">m/s</span>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Powered by freeCodeCamp Weather API</p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
